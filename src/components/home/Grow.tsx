@@ -3,9 +3,9 @@ import type React from "react";
 import { GROW, colorBg } from "@/content/site";
 import { SectionLabel } from "@/components/site/Shell";
 import { Reveal } from "@/components/site/motion";
-import growNotices from "@/assets/grow-notices.webp.asset.json";
-import growLearns from "@/assets/grow-learns.webp.asset.json";
-import growAdapts from "@/assets/grow-adapts.webp.asset.json";
+import growNotices from "@/assets/grow-notices.webp";
+import growLearns from "@/assets/grow-learns.webp";
+import growAdapts from "@/assets/grow-adapts.webp";
 
 /** Sticky top per card: never higher than the card's bottom fitting the screen, so tall cards fully show before the next covers them. */
 function useStackTops() {
@@ -31,9 +31,9 @@ function useStackTops() {
 
 const TITLE = [["Don't", "train", "it."], ["Just", "live."]];
 const ART = [
-  { ...growNotices, width: 1362, height: 656 },
-  { ...growLearns, width: 1350, height: 650 },
-  { ...growAdapts, width: 1350, height: 650 },
+  { url: growNotices, width: 1362, height: 656 },
+  { url: growLearns, width: 1350, height: 650 },
+  { url: growAdapts, width: 1350, height: 650 },
 ];
 
 /** Title arrives oversized and settles; words far from the center stay soft until it lands. */

@@ -14,5 +14,7 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // 静态托管(GitHub Pages):构建时预渲染全部路由,产物取 .output/public
+    prerender: { enabled: true, crawl: true },
   },
 });

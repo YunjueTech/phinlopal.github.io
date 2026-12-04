@@ -4,17 +4,17 @@ import { Button } from "@/components/ui/button";
 import { ContextGallery } from "./ContextGallery";
 import { experienceNodePose, experienceSequence, experienceThreads } from "./experience-sequence";
 import { ticketChoice, ticketHandoffDestination, type TicketChoice } from "./ticket-choice";
-import calendarHeartArt from "@/assets/clue-calendar-heart-sticker.webp.asset.json";
-import guitarArt from "@/assets/clue-guitar-sticker.webp.asset.json";
-import coffeeArt from "@/assets/clue-coffee-sticker.webp.asset.json";
-import ukuleleArt from "@/assets/ukulele-ticket.webp.asset.json";
+import calendarHeartArt from "@/assets/clue-calendar-heart-sticker.webp";
+import guitarArt from "@/assets/clue-guitar-sticker.webp";
+import coffeeArt from "@/assets/clue-coffee-sticker.webp";
+import ukuleleArt from "@/assets/ukulele-ticket.webp";
 
 const clueArt = [calendarHeartArt, coffeeArt, guitarArt];
 
 function ClueNode({ reveal, index }: { reveal: number; index: number }) {
   const pose = experienceNodePose(reveal);
   return <span className={`experience-clue-node experience-clue-node-${index}`} aria-hidden="true" style={{ transform: `translate(-50%, -50%) translateY(${pose.lift}px) scale(${pose.scale}) rotate(${pose.rotation}deg)` }}>
-    <img src={clueArt[index]?.url} alt="" draggable={false} />
+    <img src={clueArt[index]} alt="" draggable={false} />
   </span>;
 }
 
@@ -40,7 +40,7 @@ export function ActionCard({ style, className = "", label = EXPERIENCE_STORY.act
       </div>}
       <p className="experience-choice" aria-live="polite">{decision.showDecision ? EXPERIENCE_STORY.choice : ""}</p>
     </div>
-    <div className="ticket-emoji" aria-hidden="true"><span>🏃</span><span><img src={ukuleleArt.url} alt="" draggable={false} /></span></div>
+    <div className="ticket-emoji" aria-hidden="true"><span>🏃</span><span><img src={ukuleleArt} alt="" draggable={false} /></span></div>
   </div>;
 }
 

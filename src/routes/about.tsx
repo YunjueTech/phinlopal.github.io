@@ -5,9 +5,9 @@ import { AboutOpening } from "@/components/site/AboutOpening";
 import { ABOUT_FOUNDERS, ABOUT_MEANING } from "@/content/site";
 import { brandWord } from "@/components/site/BrandWord";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
-import principleUnderstand from "@/assets/principle-understand.webp.asset.json";
-import principleSupport from "@/assets/principle-support.webp.asset.json";
-import principleEvolve from "@/assets/principle-evolve.webp.asset.json";
+import principleUnderstand from "@/assets/principle-understand.webp";
+import principleSupport from "@/assets/principle-support.webp";
+import principleEvolve from "@/assets/principle-evolve.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -52,7 +52,7 @@ function About() {
             <Reveal key={a.t} delay={i * 110}>
               <div className="about-principle">
                 <div className="about-principle-mark" aria-hidden="true">
-                  <img src={a.icon.url} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                  <img src={a.icon} alt="" width="80" height="80" loading="lazy" decoding="async" />
                 </div>
                 <h3>{a.t}</h3>
                 <p>{a.b}</p>

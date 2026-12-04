@@ -1,25 +1,25 @@
-import understandingCover from "@/assets/journal-yunjue-agent-updated.webp.asset.json";
-import evolvingCover from "@/assets/journal-consumer-services-revised.webp.asset.json";
-import tripPlanningCover from "@/assets/journal-ai-trip-planning-revised.webp.asset.json";
-import agentCompletionCover from "@/assets/journal-agent-completion-updated.webp.asset.json";
-import personalContextCover from "@/assets/journal-personal-context.webp.asset.json";
+import understandingCover from "@/assets/journal-yunjue-agent-updated.webp";
+import evolvingCover from "@/assets/journal-consumer-services-revised.webp";
+import tripPlanningCover from "@/assets/journal-ai-trip-planning-revised.webp";
+import agentCompletionCover from "@/assets/journal-agent-completion-updated.webp";
+import personalContextCover from "@/assets/journal-personal-context.webp";
 import { personalContextBody } from "@/content/journal-personal-context";
-import businessAvatar from "@/assets/applicant-business-owner.webp.asset.json";
-import powerAvatar from "@/assets/applicant-ai-power-user.webp.asset.json";
-import trackingAvatar from "@/assets/applicant-self-tracking.webp.asset.json";
-import professionalAvatar from "@/assets/applicant-ai-professional.webp.asset.json";
-import creatorAvatar from "@/assets/applicant-video-creator.webp.asset.json";
-import chaoPortrait from "@/assets/chao-peng-portrait.jpg.asset.json";
-import weizhenPortrait from "@/assets/weizhen-qi-portrait.webp.asset.json";
-import founderContext from "@/assets/context-person-01.webp.asset.json";
-import leadContext from "@/assets/context-person-02.webp.asset.json";
-import designerContext from "@/assets/context-person-03.webp.asset.json";
-import parentContext from "@/assets/context-person-04.webp.asset.json";
-import coupleContext from "@/assets/context-person-05.webp.asset.json";
-import teacherContext from "@/assets/context-person-06.webp.asset.json";
-import guitarContext from "@/assets/context-person-07.webp.asset.json";
-import writerContext from "@/assets/context-person-08.webp.asset.json";
-import runnerContext from "@/assets/context-person-09.webp.asset.json";
+import businessAvatar from "@/assets/applicant-business-owner.webp";
+import powerAvatar from "@/assets/applicant-ai-power-user.webp";
+import trackingAvatar from "@/assets/applicant-self-tracking.webp";
+import professionalAvatar from "@/assets/applicant-ai-professional.webp";
+import creatorAvatar from "@/assets/applicant-video-creator.webp";
+import chaoPortrait from "@/assets/chao-peng-portrait.jpg";
+import weizhenPortrait from "@/assets/weizhen-qi-portrait.webp";
+import founderContext from "@/assets/context-person-01.webp";
+import leadContext from "@/assets/context-person-02.webp";
+import designerContext from "@/assets/context-person-03.webp";
+import parentContext from "@/assets/context-person-04.webp";
+import coupleContext from "@/assets/context-person-05.webp";
+import teacherContext from "@/assets/context-person-06.webp";
+import guitarContext from "@/assets/context-person-07.webp";
+import writerContext from "@/assets/context-person-08.webp";
+import runnerContext from "@/assets/context-person-09.webp";
 import { PRIVACY_CONTACT, privacyRequestUrl } from "@/lib/privacy";
 
 export const NAV = [
@@ -38,13 +38,13 @@ export const ABOUT_MEANING = {
 
 export const ABOUT_FOUNDERS = [
   {
-    name: "Chao Peng", role: "Co-founder & CEO", portrait: chaoPortrait.url,
+    name: "Chao Peng", role: "Co-founder & CEO", portrait: chaoPortrait,
     bio: "A consumer technology leader with 20 years of management experience across hardware, software and global markets. Previously VP at Alibaba and CEO of its Intelligent Connectivity business, head of e-commerce and user operations at Honor, and president of Huawei’s consumer business in India.",
     highlights: [{ value: "20 years", label: "Business leadership" }, { value: "AIoT CEO", label: "Alibaba" }, { value: "India Region President", label: "Huawei" }],
     source: "https://yunjuetech.com/team",
   },
   {
-    name: "Weizhen Qi", role: "Co-founder & CTO", portrait: weizhenPortrait.url,
+    name: "Weizhen Qi", role: "Co-founder & CTO", portrait: weizhenPortrait,
     bio: "An AI researcher focused on pretraining, efficient inference and agents. First author of ProphetNet, researcher behind EL-Attention, and core author of Visual ChatGPT. A USTC graduate with doctoral training jointly supported by Microsoft Research Asia, and an ACL / EMNLP ARR 2025 Area Chair.",
     highlights: [{ value: "3,000+", label: "Research citations" }, { value: "First author", label: "ProphetNet" }, { value: "Core contributor", label: "Visual ChatGPT" }],
     source: "https://yunjuetech.com/team", scholar: "https://scholar.google.com/citations?user=rme-IWIAAAAJ",
@@ -78,15 +78,15 @@ export const CONTEXT_STORY = {
   next: "See how it connects",
   footer: "WORK / LIFE / EVERYTHING BETWEEN",
   moments: [
-    { category: "Work", title: "A founder", detail: "Spots the question that keeps coming up and turns it into one customer interview.", image: founderContext.url, shape: "square", style: "photoCaption" },
-    { category: "Work", title: "A project lead", detail: "Pulls together three conversations to surface the one decision holding up the launch.", image: leadContext.url, shape: "square", style: "photoCaption" },
-    { category: "Work", title: "A freelance designer", detail: "Brings scattered client feedback together and suggests what to revise first.", image: designerContext.url, shape: "square", style: "photoCaption" },
-    { category: "Life", title: "A parent", detail: "Connects a few rushed mornings and suggests packing school bags the night before.", image: parentContext.url, shape: "square", style: "photoCaption" },
-    { category: "Life", title: "A couple", detail: "Picks up on the weekend trip they keep talking about and suggests choosing one date.", image: coupleContext.url, shape: "square", style: "photoCaption" },
-    { category: "Life", title: "A teacher", detail: "Notices that walks fit better before dinner and suggests keeping that time free.", image: teacherContext.url, shape: "square", style: "photoCaption" },
-    { category: "Self-discovery", title: "Someone returning to ukulele", detail: "Notices ukulele keeps coming up and suggests ten minutes before the first meeting.", image: guitarContext.url, shape: "square", style: "photoCaption" },
-    { category: "Self-discovery", title: "A writer", detail: "Connects ideas from a week of voice notes and suggests one scene to start with.", image: writerContext.url, shape: "square", style: "photoCaption" },
-    { category: "Self-discovery", title: "A first-time runner", detail: "Notices that short morning runs happen more often and suggests trying that rhythm again.", image: runnerContext.url, shape: "square", style: "photoCaption" },
+    { category: "Work", title: "A founder", detail: "Spots the question that keeps coming up and turns it into one customer interview.", image: founderContext, shape: "square", style: "photoCaption" },
+    { category: "Work", title: "A project lead", detail: "Pulls together three conversations to surface the one decision holding up the launch.", image: leadContext, shape: "square", style: "photoCaption" },
+    { category: "Work", title: "A freelance designer", detail: "Brings scattered client feedback together and suggests what to revise first.", image: designerContext, shape: "square", style: "photoCaption" },
+    { category: "Life", title: "A parent", detail: "Connects a few rushed mornings and suggests packing school bags the night before.", image: parentContext, shape: "square", style: "photoCaption" },
+    { category: "Life", title: "A couple", detail: "Picks up on the weekend trip they keep talking about and suggests choosing one date.", image: coupleContext, shape: "square", style: "photoCaption" },
+    { category: "Life", title: "A teacher", detail: "Notices that walks fit better before dinner and suggests keeping that time free.", image: teacherContext, shape: "square", style: "photoCaption" },
+    { category: "Self-discovery", title: "Someone returning to ukulele", detail: "Notices ukulele keeps coming up and suggests ten minutes before the first meeting.", image: guitarContext, shape: "square", style: "photoCaption" },
+    { category: "Self-discovery", title: "A writer", detail: "Connects ideas from a week of voice notes and suggests one scene to start with.", image: writerContext, shape: "square", style: "photoCaption" },
+    { category: "Self-discovery", title: "A first-time runner", detail: "Notices that short morning runs happen more often and suggests trying that rhythm again.", image: runnerContext, shape: "square", style: "photoCaption" },
   ],
 };
 
@@ -248,11 +248,11 @@ export const APPLICANT_VOICES = {
   label: "Early applicant voice",
   headline: "In their own words.",
   cards: [
-    { quote: "My work and personal life are full of small but important pieces of information.", who: "Business owner", color: "lime", avatar: businessAvatar.url },
-    { quote: "I want AI to understand me, not just answer my questions.", who: "AI power user", color: "sky", avatar: powerAvatar.url },
-    { quote: "I've collected so much data about my life. I want it to become something useful.", who: "Self-tracking enthusiast", color: "peach", avatar: trackingAvatar.url },
-    { quote: "AI only knows what I consciously tell it. What about the things I don't notice myself?", who: "AI user & professional", color: "sage", avatar: professionalAvatar.url },
-    { quote: "I'm more interested in the long-term value of an agent than simply trying another new product.", who: "Video creator", color: "coral", avatar: creatorAvatar.url },
+    { quote: "My work and personal life are full of small but important pieces of information.", who: "Business owner", color: "lime", avatar: businessAvatar },
+    { quote: "I want AI to understand me, not just answer my questions.", who: "AI power user", color: "sky", avatar: powerAvatar },
+    { quote: "I've collected so much data about my life. I want it to become something useful.", who: "Self-tracking enthusiast", color: "peach", avatar: trackingAvatar },
+    { quote: "AI only knows what I consciously tell it. What about the things I don't notice myself?", who: "AI user & professional", color: "sage", avatar: professionalAvatar },
+    { quote: "I'm more interested in the long-term value of an agent than simply trying another new product.", who: "Video creator", color: "coral", avatar: creatorAvatar },
   ],
 } as const;
 
@@ -344,7 +344,7 @@ export const CATEGORIES: { id: Category; blurb: string }[] = [
 export const ARTICLES = [
   {
     slug: "human-understanding-model",
-    cover: understandingCover.url,
+    cover: understandingCover,
     category: "Research" as Category,
     title: "Yunjue Agent: An In-Situ Self-Evolving Agent for Open-Ended Environments",
     excerpt: "Starting from zero, Yunjue Agent turns inference interactions into a continuous stream of experience. Explore its in-situ self-evolution mechanism, tool-first approach and open research.",
@@ -358,7 +358,7 @@ export const ARTICLES = [
   },
   {
     slug: "self-evolving-personal-agent",
-    cover: evolvingCover.url,
+    cover: evolvingCover,
     category: "Behind Phinlo" as Category,
     title: "Why Dynamically Self-Evolving Agents Are the Future of Consumer Services",
     excerpt: "Why general-purpose LLMs and domain-limited agents struggle to balance openness, controllability and cost—and how self-evolving architectures can reshape software development.",
@@ -372,7 +372,7 @@ export const ARTICLES = [
   },
   {
     slug: "ai-trip-planning-mental-load",
-    cover: tripPlanningCover.url,
+    cover: tripPlanningCover,
     category: "Perspectives" as Category,
     title: "I Asked AI to Plan My Trip. Why Was I Still Doing So Much of the Work?",
     excerpt: "The value of personal AI should be measured not only by how much work it can complete, but also by how much mental effort it can save users in organizing and managing that work. Completing tasks and reducing the burden of managing them are not necessarily the same thing.",
@@ -387,7 +387,7 @@ export const ARTICLES = [
   },
   {
     slug: "when-your-ai-agent-says-its-done",
-    cover: agentCompletionCover.url,
+    cover: agentCompletionCover,
     category: "Perspectives" as Category,
     title: "When Your AI Agent Says It's Done — But It Wasn't",
     excerpt: "In my view, AI agent reliability should be assessed along two distinct dimensions: task execution capability and status reporting accuracy. An agent that performs well is not necessarily one whose completion reports can be trusted.",
@@ -402,7 +402,7 @@ export const ARTICLES = [
   },
   {
     slug: "personal-context-system-research",
-    cover: personalContextCover.url,
+    cover: personalContextCover,
     category: "Research" as Category,
     title: "Phinlo’s Personal Context System: A Technical and Research Overview",
     excerpt: "Organizing the people, events, conversations, and changing states of everyday life into an evolving, evidence-traceable context that personal agents can use — multimodal evidence, cross-temporal and cross-context memory, and human behavior modeling.",

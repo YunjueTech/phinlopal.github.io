@@ -5,13 +5,13 @@ import { FOOTER, LEGAL, NAV, SOCIALS } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { BackToTop } from "./BackToTop";
 import { navScrollState } from "./nav-scroll";
-import navLogoAsset from "@/assets/phinlo-logo-ink.webp.asset.json";
-import openingMarkAsset from "@/assets/phinlo-mark-v2.webp.asset.json";
+import navLogoAsset from "@/assets/phinlo-logo-ink.webp";
+import openingMarkAsset from "@/assets/phinlo-mark-v2.webp";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center justify-center leading-none ${className}`}>
-      <img src={navLogoAsset.url} alt="Phinlo" className="site-logo-img block" />
+      <img src={navLogoAsset} alt="Phinlo" className="site-logo-img block" />
     </span>
   );
 }
@@ -163,7 +163,7 @@ function Loader() {
         {[["-left-1 -top-1"], ["-right-1 -top-1"], ["-left-1 -bottom-1"], ["-right-1 -bottom-1"]].map(([c]) => (
           <span key={c} className={`absolute size-[7px] bg-ink ${c}`} />
         ))}
-        <img src={openingMarkAsset.url} alt="Phinlo" className="opening-fade opening-logo" style={{ animation: "pop-in .8s var(--ease-out-expo)" }} />
+        <img src={openingMarkAsset} alt="Phinlo" className="opening-fade opening-logo" style={{ animation: "pop-in .8s var(--ease-out-expo)" }} />
       </div>
       <span className="opening-fade absolute bottom-8 left-1/2 -translate-x-1/2 font-hand text-2xl font-bold">{pct} %</span>
     </div>
