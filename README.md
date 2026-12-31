@@ -1,26 +1,36 @@
-# Phinlo -2 -brand colour
+# phinlopal.com
 
-使用上传的 skill web-experience-cloner-main，研究并高保真复刻 https://loopsii.com/ 的网页视觉系统与浏览动效，并将网站内容和信息架构替换为上传的《官网内容框架-初版 (1).docx》所规定的 Phinlo 官网。
+PhinloPal 官网,托管在 GitHub Pages:https://www.phinlopal.com
 
-This project was built with [Lovable](https://lovable.dev).
+网站在 [Lovable](https://lovable.dev) 中编辑,本仓库保存**发布版的静态镜像**,不包含源码。
 
-**Live app**: https://phinlo-motion-journal.lovable.app
+## 目录
 
-## Build with Lovable
+| 路径 | 说明 |
+|---|---|
+| `mirror/` | 静态站点本身(页面、脚本、样式、图片),部署的就是这个目录 |
+| `brand/` | 网站图标(渐变色 logo),每次镜像时覆盖 Lovable 默认图标 |
+| `scripts/mirror-lovable.mjs` | 镜像脚本 |
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/39bbceda-7dde-40c3-a477-530b609afed4).
+## 更新网站
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+1. 在 Lovable 里修改并发布(Publish)
+2. 运行镜像脚本(需要 Node.js 18+):
 
-## Development
+   ```sh
+   node scripts/mirror-lovable.mjs https://phinlo-personal-context-journal.lovable.app
+   ```
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+3. 提交并推送,推送后自动部署:
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+   ```sh
+   git add mirror
+   git commit -m "sync: 同步 Lovable 最新发布版"
+   git push
+   ```
+
+镜像脚本会抓取站点内所有页面及其引用的脚本、样式、图片,并去掉 Lovable 角标和统计脚本。
+
+## 历史版本
+
+最初的源码工程(TanStack Start 版本)保留在 `legacy/source-v1` 分支。

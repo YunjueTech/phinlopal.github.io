@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-NZYk81nU.js";import{t}from"./PolicyPage--yFRbDs7.js";var n=e(),r=()=>(0,n.jsx)(t,{kind:`cookies`});export{r as component};
