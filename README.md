@@ -15,7 +15,7 @@ PhinloPal 官网,托管在 GitHub Pages:https://www.phinlopal.com
 ## 更新网站
 
 1. 在 Lovable 里修改并发布(Publish)
-2. 运行镜像脚本(需要 Node.js 18+):
+2. 运行镜像脚本(需要 Node.js 18+;首次使用先执行 `npm install`):
 
    ```sh
    node scripts/mirror-lovable.mjs https://phinlo-personal-context-journal.lovable.app
@@ -29,7 +29,7 @@ PhinloPal 官网,托管在 GitHub Pages:https://www.phinlopal.com
    git push
    ```
 
-镜像脚本会抓取站点内所有页面及其引用的脚本、样式、图片,并去掉 Lovable 角标和统计脚本。
+镜像脚本会抓取站点内所有页面及其引用的脚本、样式、图片,并做三件事:去掉 Lovable 角标和统计脚本;把超过 200K 的 PNG/JPG 转成 WebP(依赖 `sharp`,不安装则跳过);用 `brand/` 里的图标替换默认图标。
 
 ## 历史版本
 

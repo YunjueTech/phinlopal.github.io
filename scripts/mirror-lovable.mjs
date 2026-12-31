@@ -5,8 +5,8 @@
 // 用法: node scripts/mirror-lovable.mjs [发布站点URL] [输出目录]
 //   发布站点URL  默认 https://phinlo-personal-context-journal.lovable.app
 //   输出目录     默认 mirror/
-import { mkdir, writeFile, rm, readFile } from "node:fs/promises";
-import { dirname, join, posix } from "node:path";
+import { mkdir, writeFile, rm, readFile, readdir, stat } from "node:fs/promises";
+import { basename, dirname, join, posix } from "node:path";
 
 const BASE = (process.argv[2] ?? "https://phinlo-personal-context-journal.lovable.app").replace(/\/+$/, "");
 const OUT = process.argv[3] ?? "mirror";
@@ -98,7 +98,32 @@ while (assetQueue.size) {
   }));
 }
 
-// ---------- 3. 404 页 + 品牌图标 ----------
+// ---------- 3. 压缩大图(可选):超过 200K 的 PNG/JPG 转为 WebP,并改写引用 ----------
+let sharp;
+try { sharp = (await import("sharp")).default; } catch { console.warn("  ! 未安装 sharp,跳过大图压缩(npm install 后可启用)"); }
+if (sharp) {
+  const texts = [], big = [];
+  const collect = async (dir) => {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) await collect(p);
+      else if (/\.(html|js|css)$/.test(e.name)) texts.push(p);
+      else if (/\.(png|jpe?g)$/i.test(e.name) && (await stat(p)).size > 200 * 1024) big.push(p);
+    }
+  };
+  await collect(OUT);
+  for (const file of big) {
+    const name = basename(file), out = file.replace(/\.(png|jpe?g)$/i, ".webp");
+    if (big.filter((f) => basename(f) === name).length > 1) { console.warn(`  ! 文件名重复,跳过压缩: ${name}`); continue; }
+    const before = (await stat(file)).size;
+    await sharp(file).webp({ quality: 85, effort: 6 }).toFile(out);
+    await rm(file);
+    for (const t of texts) await writeFile(t, (await readFile(t, "utf8")).replaceAll(name, basename(out)));
+    console.log(`  ↓ ${name}: ${(before / 1024).toFixed(0)}K → ${((await stat(out)).size / 1024).toFixed(0)}K`);
+  }
+}
+
+// ---------- 4. 404 页 + 品牌图标 ----------
 const notFound = await fetch(BASE + "/__mirror_404_probe__", { redirect: "follow" });
 if (notFound.status === 404 && (notFound.headers.get("content-type") ?? "").includes("text/html")) {
   await save("/404.html", stripLovable(await notFound.text()));
